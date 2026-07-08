@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0" />
+<title>The Archive — Record 1</title>
+<style>
+  *{box-sizing:border-box} html,body{margin:0;height:100%;background:#0a0806;overflow:hidden;
+    font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;color:#e7edf4}
+  #app{position:fixed;inset:0} canvas{display:block}
+  #crosshair{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;
+    background:rgba(255,240,210,.8);box-shadow:0 0 5px rgba(0,0,0,.8);display:none;z-index:5}
+  #prompt{position:fixed;left:50%;bottom:12%;transform:translateX(-50%);display:none;z-index:6;
+    background:rgba(10,8,6,.82);border:1px solid #6a5a3a;color:#f0e2c2;padding:9px 16px;border-radius:8px;font-size:15px;white-space:nowrap}
+  #banner{position:fixed;left:50%;top:22%;transform:translateX(-50%);display:none;z-index:7;text-align:center;white-space:pre-line;
+    background:rgba(30,8,8,.88);border:1px solid #7a2a2a;color:#ffb4b4;padding:14px 22px;border-radius:10px;font-size:17px}
+  .overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(6,5,4,.86);backdrop-filter:blur(2px)}
+  .panel{max-width:560px;width:88%;background:#161009;border:1px solid #3a2f1e;border-radius:14px;padding:26px 30px}
+  .kick{color:#e6c15a;font-size:12px;letter-spacing:3px;margin-bottom:6px}
+  h1{font-family:Georgia,serif;font-size:30px;margin:0 0 4px;color:#f0e6cf} h2{font-family:Georgia,serif;font-size:22px;margin:0 0 10px;color:#e6c15a}
+  p,li{line-height:1.6;color:#cfc7b4;font-size:15px} .clues{list-style:none;padding:0;margin:14px 0}
+  .clues li{padding:7px 12px;margin:6px 0;background:#1e160c;border-left:3px solid #e6c15a;border-radius:4px}
+  .code-in{display:flex;gap:10px;align-items:center;margin-top:14px}
+  #answer{flex:1;font-size:22px;letter-spacing:8px;text-align:center;padding:10px;border-radius:8px;border:1px solid #6a5a3a;background:#0d0a06;color:#ffeecb;font-family:ui-monospace,monospace}
+  button{cursor:pointer;border:1px solid #4a6;background:#12241a;color:#dfe;padding:11px 18px;border-radius:8px;font-size:15px} button:hover{background:#1c3a28}
+  .ghostbtn{border-color:#5a4a30;background:#1a140c;color:#c9bfa8} #feedback{color:#ff8a8a;min-height:20px;margin-top:10px;font-size:13px}
+  #start{display:flex} .hint{color:#9a8c72;font-size:13px;margin-top:16px}
+  .names{list-style:none;padding:0;margin:12px 0} .names li{padding:6px 0;border-bottom:1px dashed #3a2f1e;color:#f0e8d8}
+  .quote{font-family:Georgia,serif;font-style:italic;color:#e6c15a;margin-top:14px} .codebig{font-family:ui-monospace,monospace;font-size:24px;letter-spacing:10px;color:#4dff9b}
+</style>  <script type="module" crossorigin src="/assets/archive-89q4TLe_.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/PointerLockControls-C5LkUddE.js">
+</head><body>
+  <div id="app"></div><div id="crosshair"></div><div id="prompt"></div><div id="banner"></div>
+  <div id="start" class="overlay"><div class="panel" style="text-align:center">
+    <div class="kick">RECORD 1 — THE NAMES</div><h1>The Archive</h1>
+    <p>Find the door whose scanner is still <span style="color:#4dff9b">active</span>, then recover the ledger code.</p>
+    <p class="hint">Arrow keys / WASD move · mouse look · E examine · Esc release</p>
+    <p style="margin-top:16px;color:#e6c15a;letter-spacing:2px">▶ CLICK TO ENTER</p></div></div>
+  <div id="puzzle" class="overlay"><div class="panel">
+    <div class="kick">SUSPECT FILE · SEALED VAULT</div><h2>Enter the 4-digit ledger code</h2>
+    <p>The dossier lists the rules the code obeys. Deduce it.</p>
+    <ul class="clues"><li>1 — The <b>third</b> digit is 2.</li><li>2 — The <b>second</b> digit is twice the third.</li>
+      <li>3 — The <b>last</b> digit is one more than the first.</li><li>4 — All four digits add up to <b>17</b>.</li></ul>
+    <div class="code-in"><input id="answer" maxlength="4" inputmode="numeric" placeholder="----" autocomplete="off" />
+      <button id="submit">UNLOCK</button><button id="cancel" class="ghostbtn">Back</button></div><div id="feedback"></div></div></div>
+  <div id="win" class="overlay"><div class="panel" style="border-color:#3a3320">
+    <div class="kick" style="color:#4dff9b">CODE ACCEPTED &nbsp; <span class="codebig">5426</span></div>
+    <h2>The Black Ledger — Record 1: The Names</h2>
+    <ul class="names"><li>Senator M. Delacroix — appropriations committee</li><li>Judge R. Hale — blocked three extraditions</li>
+      <li>V. Vöros — shipping magnate, 14 shell firms</li><li>Dir. A. Okonkwo — port authority</li><li>Cmdr. L. Reyes — coast guard liaison</li></ul>
+    <p class="quote">"I thought I was hunting smugglers. I was hunting an empire." — Daniel Hayes</p><p class="hint">Record 1 secured.</p></div></div>
+</body></html>

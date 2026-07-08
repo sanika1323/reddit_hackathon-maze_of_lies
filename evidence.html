@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0" />
+<title>The Operations Wing — Record 3</title>
+<style>
+  *{box-sizing:border-box} html,body{margin:0;height:100%;background:#0a0505;overflow:hidden;
+    font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;color:#f0e2e2}
+  #app{position:fixed;inset:0} canvas{display:block}
+  #crosshair{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;
+    background:rgba(255,210,210,.85);box-shadow:0 0 5px rgba(0,0,0,.8);display:none;z-index:5}
+  #prompt{position:fixed;left:50%;bottom:12%;transform:translateX(-50%);display:none;z-index:6;
+    background:rgba(16,6,6,.82);border:1px solid #7a3a3a;color:#ffcdcd;padding:9px 16px;border-radius:8px;font-size:15px;white-space:nowrap}
+  #banner{position:fixed;left:50%;top:20%;transform:translateX(-50%);display:none;z-index:7;text-align:center;white-space:pre-line;
+    background:rgba(26,6,6,.9);border:1px solid #8a2a2a;color:#ffb4b4;padding:14px 22px;border-radius:10px;font-size:16px}
+  #seq{position:fixed;left:50%;top:6%;transform:translateX(-50%);display:none;z-index:7;letter-spacing:2px;
+    background:rgba(20,6,6,.8);border:1px solid #6a2a2a;color:#ff9e9e;padding:7px 16px;border-radius:20px;font-size:14px}
+  .overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(6,3,3,.88);backdrop-filter:blur(2px)}
+  .panel{max-width:640px;width:90%;background:#160c0c;border:1px solid #3a2020;border-radius:14px;padding:26px 30px}
+  .kick{color:#ff6a6a;font-size:12px;letter-spacing:3px;margin-bottom:6px}
+  h1{font-family:Georgia,serif;font-size:30px;margin:0 0 6px;color:#f4dede} h2{font-family:Georgia,serif;font-size:22px;margin:0 0 10px;color:#ff8a8a}
+  p,li{line-height:1.62;color:#dcc9c9;font-size:15px} .hint{color:#a88a8a;font-size:13px;margin-top:16px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+  .card{background:#1e1010;border:1px solid #3a2222;border-radius:10px;padding:12px}
+  .card .cap{color:#e9b7b7;font-size:13px;line-height:1.45;min-height:56px}
+  .card select{width:100%;margin-top:8px;padding:8px;border-radius:7px;background:#0d0707;color:#ffdede;border:1px solid #5a3030;font-size:14px}
+  button{cursor:pointer;border:1px solid #7a3a3a;background:#2a1414;color:#ffe;padding:11px 18px;border-radius:8px;font-size:15px;margin-top:6px} button:hover{background:#3a1c1c}
+  .ghostbtn{border-color:#5a3a3a;background:#180d0d;color:#d9baba}
+  #matchfeedback{color:#ff8a8a;min-height:20px;margin-top:8px;font-size:13px}
+  .reveal{width:100%;max-width:360px;display:block;margin:10px auto;border-radius:8px;border:1px solid #3a2222}
+  .quote{font-family:Georgia,serif;font-style:italic;color:#ff8a8a;margin-top:14px}
+  #start{display:flex}
+</style></head><body>
+  <div id="app"></div><div id="crosshair"></div><div id="prompt"></div><div id="banner"></div><div id="seq"></div>
+  <div id="start" class="overlay"><div class="panel" style="text-align:center">
+    <div class="kick">RECORD 3 — THE EVIDENCE</div><h1>The Operations Wing</h1>
+    <p>A hardened surveillance wing. Your father photographed a meeting he was never meant to see — but the film is undeveloped
+      and the prints are blank. Work the darkroom, then put a name to every face to open the evidence safe.</p>
+    <p class="hint">Arrow keys / WASD move · mouse look · E interact · Esc release</p>
+    <p style="margin-top:16px;color:#ff8a8a;letter-spacing:2px">▶ CLICK TO ENTER</p></div></div>
+  <div id="match" class="overlay"><div class="panel">
+    <div class="kick">CROSS-REFERENCE · SUSPECT FILE</div><h2>Put a name to every face</h2>
+    <p>Four prints, four figures from the Black Ledger. Match each print to the name it belongs to — the captions your father
+      scrawled on the back are the tell.</p>
+    <div class="cards" id="cards"></div>
+    <div id="matchfeedback"></div>
+    <button id="matchsubmit">Open the safe</button>
+    <button id="matchcancel" class="ghostbtn">Back</button></div></div>
+  <div id="win" class="overlay"><div class="panel">
+    <div class="kick" style="color:#4dff9b">SAFE OPEN · FILE RECOVERED</div>
+    <h2>The Photographs — Record 3: The Evidence</h2>
+    <img id="revealimg" class="reveal" alt="recovered photograph" />
+    <p>Officials, a shipping magnate, a judge — and, at the edge of the frame, a man you buried twenty years ago.
+      The date stamp reads the <b>2</b>nd. Your father is <b>alive</b>.</p>
+    <p class="quote">"I wasn't hunting a crime. I was hunting the people who own it." — Daniel Hayes</p>
+    <button id="next">Descend to the lighthouse base →</button></div></div>
+  <script type="module" src="/src/evidence.ts"></script>
+</body></html>

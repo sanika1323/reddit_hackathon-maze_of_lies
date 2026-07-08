@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0" />
+<title>The Sea Caves — Record 2</title>
+<style>
+  *{box-sizing:border-box} html,body{margin:0;height:100%;background:#04080c;overflow:hidden;
+    font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;color:#dcecf4}
+  #app{position:fixed;inset:0} canvas{display:block}
+  #crosshair{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;
+    background:rgba(200,240,255,.85);box-shadow:0 0 5px rgba(0,0,0,.8);display:none;z-index:5}
+  #prompt{position:fixed;left:50%;bottom:12%;transform:translateX(-50%);display:none;z-index:6;
+    background:rgba(6,14,20,.82);border:1px solid #2f6a7a;color:#bfe8f5;padding:9px 16px;border-radius:8px;font-size:15px;white-space:nowrap}
+  #banner{position:fixed;left:50%;top:20%;transform:translateX(-50%);display:none;z-index:7;text-align:center;white-space:pre-line;
+    background:rgba(6,18,26,.9);border:1px solid #2f7a8a;color:#bfe8f5;padding:14px 22px;border-radius:10px;font-size:16px}
+  #seq{position:fixed;left:50%;top:6%;transform:translateX(-50%);display:none;z-index:7;letter-spacing:3px;
+    background:rgba(6,18,26,.8);border:1px solid #235a68;color:#8fd7ea;padding:7px 16px;border-radius:20px;font-size:14px}
+  .overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(3,8,12,.86);backdrop-filter:blur(2px)}
+  .panel{max-width:600px;width:88%;background:#0a1620;border:1px solid #1f3a46;border-radius:14px;padding:26px 30px}
+  .kick{color:#4fd0e6;font-size:12px;letter-spacing:3px;margin-bottom:6px}
+  h1{font-family:Georgia,serif;font-size:30px;margin:0 0 6px;color:#dff2f8} h2{font-family:Georgia,serif;font-size:22px;margin:0 0 10px;color:#4fd0e6}
+  p,li{line-height:1.62;color:#c1d2da;font-size:15px}
+  .hint{color:#7d97a2;font-size:13px;margin-top:16px}
+  ul.marks{list-style:none;padding:0;margin:14px 0;display:flex;gap:10px;flex-wrap:wrap}
+  ul.marks li{flex:1;min-width:110px;text-align:center;padding:10px;background:#0e2029;border:1px solid #1f3a46;border-radius:8px}
+  ul.marks b{display:block;font-size:24px;color:#7fe3ff;font-family:ui-monospace,monospace}
+  button{cursor:pointer;border:1px solid #2f7a8a;background:#0f2a33;color:#cff;padding:11px 18px;border-radius:8px;font-size:15px;margin-top:8px} button:hover{background:#164048}
+  .quote{font-family:Georgia,serif;font-style:italic;color:#4fd0e6;margin-top:14px}
+  #start{display:flex}
+</style></head><body>
+  <div id="app"></div><div id="crosshair"></div><div id="prompt"></div><div id="banner"></div><div id="seq"></div>
+  <div id="start" class="overlay"><div class="panel" style="text-align:center">
+    <div class="kick">RECORD 2 — THE ROUTES</div><h1>The Sea Caves</h1>
+    <p>Cold water floods the lower caverns. Your father hid the shipping charts behind the sluice — you'll have to drain it.
+      Read the tide-marks on the four gate-wheels, then open them <b>in the order the tide ebbs</b>.</p>
+    <p class="hint">Arrow keys / WASD move · mouse look · E turn a wheel / read the chart · Esc release</p>
+    <p style="margin-top:16px;color:#4fd0e6;letter-spacing:2px">▶ CLICK TO ENTER</p></div></div>
+  <div id="chart" class="overlay"><div class="panel">
+    <div class="kick">FATHER'S CHART · TIDE TABLE</div><h2>Drain with the ebbing tide</h2>
+    <p>Four sluice gates hold the water back. Each wheel is stamped with its <b>high-water mark</b>.
+      To drain the caves safely, open them from the <b>highest mark down to the lowest</b> —
+      the way the sea falls away when the tide goes out. Turn one out of order and the water surges back.</p>
+    <ul class="marks" id="marklist"></ul>
+    <button id="chartclose">Back to the caves</button></div></div>
+  <div id="win" class="overlay"><div class="panel">
+    <div class="kick" style="color:#4dff9b">SLUICE DRAINED · VAULT OPEN</div>
+    <h2>The Sea Charts — Record 2: The Routes</h2>
+    <p>Rolled oilcloth maps: night crossings, transfer points, a chain of coves that never appears on any harbour register.
+      A grease-pencil line runs the length of the coast — the channel bearing marked <b>4</b>.</p>
+    <p class="quote">"Someone powerful was protecting them." — Daniel Hayes</p>
+    <p class="hint">Record 2 secured. Two more to go.</p>
+    <button id="next">Follow the flooded tunnel →</button></div></div>
+  <script type="module" src="/src/routes.ts"></script>
+</body></html>

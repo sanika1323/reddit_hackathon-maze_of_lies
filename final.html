@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0" />
+<title>Beneath the Lighthouse — Record 4</title>
+<style>
+  *{box-sizing:border-box} html,body{margin:0;height:100%;background:#0b0d14;overflow:hidden;
+    font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;color:#eef2f6}
+  #app{position:fixed;inset:0} canvas{display:block}
+  #crosshair{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;
+    background:rgba(255,240,210,.85);box-shadow:0 0 5px rgba(0,0,0,.8);display:none;z-index:5}
+  #prompt{position:fixed;left:50%;bottom:12%;transform:translateX(-50%);display:none;z-index:6;
+    background:rgba(8,10,14,.82);border:1px solid #6a5a3a;color:#f0e2c2;padding:9px 16px;border-radius:8px;font-size:15px;white-space:nowrap}
+  #banner{position:fixed;left:50%;top:20%;transform:translateX(-50%);display:none;z-index:7;text-align:center;white-space:pre-line;
+    background:rgba(10,12,18,.9);border:1px solid #6a5a3a;color:#f0e2c2;padding:14px 22px;border-radius:10px;font-size:16px}
+  .overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(6,7,11,.86);backdrop-filter:blur(3px)}
+  .panel{max-width:560px;width:92%;background:#12141c;border:1px solid #2f313c;border-radius:14px;padding:26px 30px}
+  .kick{color:#e6c15a;font-size:12px;letter-spacing:3px;margin-bottom:6px}
+  h1{font-family:Georgia,serif;font-size:30px;margin:0 0 6px;color:#f4ead0} h2{font-family:Georgia,serif;font-size:23px;margin:0 0 10px;color:#e6c15a}
+  p,li{line-height:1.6;color:#d8d0bd;font-size:15px} .hint{color:#a89a80;font-size:13px;margin-top:14px}
+  .quote{font-family:Georgia,serif;font-style:italic;color:#e6c15a;margin:10px 0}
+  #wgrid{display:grid;grid-template-rows:repeat(6,1fr);gap:6px;margin:16px 0;justify-content:center}
+  .wrow{display:grid;grid-template-columns:repeat(5,46px);gap:6px}
+  .wtile{width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;
+    font-size:24px;font-weight:700;text-transform:uppercase;border:2px solid #33343f;border-radius:6px;color:#f4ead0;background:#171922}
+  .wtile.correct{background:#3f8a4a;border-color:#3f8a4a;color:#fff}
+  .wtile.present{background:#c19a34;border-color:#c19a34;color:#fff}
+  .wtile.absent{background:#2b2c34;border-color:#2b2c34;color:#8a8a92}
+  .code-in{display:flex;gap:10px;align-items:center;margin-top:12px}
+  #wguess{flex:1;font-size:22px;letter-spacing:10px;text-transform:uppercase;text-align:center;padding:10px;border-radius:8px;
+    border:1px solid #6a5a3a;background:#0d0a06;color:#ffeecb;font-family:ui-monospace,monospace}
+  button{cursor:pointer;border:1px solid #6a5a3a;background:#1b1712;color:#f0e2c2;padding:12px 18px;border-radius:8px;font-size:15px;margin-top:8px} button:hover{background:#2a2419}
+  .ghostbtn{border-color:#4a4030;background:#16130d;color:#c9bfa8}
+  #consolefeedback,#choicefeedback{color:#ffb27a;min-height:20px;margin-top:8px;font-size:13px}
+  .choices{display:grid;gap:12px;margin-top:16px}
+  .choices button{text-align:left;padding:14px 16px} .choices .t{color:#f4ead0;font-size:16px;font-weight:600} .choices .d{color:#b3a98f;font-size:13px;margin-top:3px}
+  #start{display:flex}
+</style></head><body>
+  <div id="app"></div><div id="crosshair"></div><div id="prompt"></div><div id="banner"></div>
+  <div id="start" class="overlay"><div class="panel" style="text-align:center">
+    <div class="kick">RECORD 4 — THE FINAL MESSAGE</div><h1>Beneath the Lighthouse</h1>
+    <p>The bottom of the tower. A dead lamp-control console, the great glass lens above, and a sealed chamber in the rock.
+      Restore the power, then break the lamp's cipher-word to open what your father hid.</p>
+    <p class="hint">Arrow keys / WASD move · mouse look · E interact · Esc release</p>
+    <p style="margin-top:16px;color:#e6c15a;letter-spacing:2px">▶ CLICK TO ENTER</p></div></div>
+
+  <div id="console" class="overlay"><div class="panel">
+    <div class="kick">FIELD RECORDER · D. HAYES</div><h2>The Lighthouse Protocol</h2>
+    <p class="quote" id="wclue">"..."</p>
+    <p>Break the five-letter cipher-word. <b style="color:#3f8a4a">Green</b> = right letter, right place ·
+      <b style="color:#c19a34">Amber</b> = right letter, wrong place · grey = not in the word. Six tries.</p>
+    <div id="wgrid"></div>
+    <div class="code-in"><input id="wguess" maxlength="5" placeholder="_____" autocomplete="off" autocapitalize="characters" />
+      <button id="wsubmit">ENTER</button><button id="charcancel" class="ghostbtn">Back</button></div>
+    <div id="consolefeedback"></div></div></div>
+
+  <div id="choice" class="overlay"><div class="panel">
+    <div class="kick" style="color:#4dff9b">THE CHAMBER IS OPEN</div><h2>Record 4 — The Final Message</h2>
+    <p class="quote">"I wasn't killed. I disappeared to protect the evidence — and you. Everything they buried is in your hands now.
+      Whatever you choose, know that I never stopped coming back for you."</p>
+    <p>Your father is alive, standing in the doorway. Four records sit in your hands. Decide.</p>
+    <div class="choices" id="choices"></div>
+    <div id="choicefeedback"></div></div></div>
+
+  <div id="ending" class="overlay"><div class="panel">
+    <div class="kick" id="endkick">ENDING</div><h1 id="endtitle"></h1>
+    <p id="endbody"></p>
+    <p class="quote" id="endquote"></p>
+    <p class="hint">"Some secrets are lost at sea. Others are buried beneath the lighthouse."</p>
+    <button id="restart">Return to the pier &#8635;</button></div></div>
+
+  <script type="module" src="/src/final.ts"></script>
+</body></html>
